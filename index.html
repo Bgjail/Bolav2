@@ -3,23 +3,21 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BOLAV2 - Football Analysis</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif}
+body{margin:0;background:#0b1220;color:white;font-family:Arial,sans-serif}
 header{padding:22px;background:#111c30;border-bottom:1px solid #263650}
 h1{margin:0;color:#39d98a}
-header p{color:#9aabc2;margin-bottom:0}
 main{padding:18px;max-width:850px;margin:auto}
 .card{background:#142139;padding:17px;border-radius:14px;margin-bottom:15px}
-h2{font-size:17px;margin-top:0}
-button{background:#19b978;color:#061b13;border:0;padding:12px 17px;border-radius:9px;font-weight:bold}
-select{background:#0b1220;color:white;padding:12px;border:1px solid #40516c;border-radius:8px;width:100%;margin:8px 0}
-input{background:#0b1220;color:white;padding:12px;border:1px solid #40516c;border-radius:8px;width:100%;margin:8px 0}
-small,.muted{color:#9aabc2}
+h2{font-size:18px}
+button,select,input{padding:12px;border-radius:8px;border:0;margin:5px 0}
+button{background:#19b978;font-weight:bold}
+select{background:#0b1220;color:white;border:1px solid #40516c}
 .match{padding:13px 0;border-bottom:1px solid #30415a}
-.status{color:#39d98a}
+.muted{color:#9aabc2}
 </style>
 </head>
 <body>
@@ -30,8 +28,8 @@ small,.muted{color:#9aabc2}
 <main>
 <div class="card">
 <h2>Dashboard</h2>
-<p>Selamat datang di pusat analisis sepak bola.</p>
-<p class="status" id="status">Website siap digunakan</p>
+<p class="muted">Pusat analisis pertandingan sepak bola.</p>
+<p id="status">Memuat data...</p>
 </div>
 
 <div class="card">
@@ -44,59 +42,71 @@ small,.muted{color:#9aabc2}
 <option value="FL1">Ligue 1</option>
 <option value="CL">Champions League</option>
 </select>
-<button onclick="loadMatches()">Ambil Jadwal</button>
-<div id="matches" class="muted">Tekan tombol untuk mengambil pertandingan.</div>
+<button onclick="loadMatches()">Tampilkan Jadwal</button>
+<div id="matches" class="muted">Memuat...</div>
 </div>
 
 <div class="card">
 <h2>Bet Builder</h2>
-<label>Odds pertandingan</label>
-<input id="odds" type="number" placeholder="Contoh: 1.50" step="0.01">
+<label>Odds gabungan</label>
+<input id="odds" type="number" step="0.01" placeholder="Contoh 2.50">
+<br>
 <label>Jumlah taruhan</label>
-<input id="stake" type="number" placeholder="Contoh: 10000">
-<button onclick="calculate()">Hitung Potensi Bayaran</button>
+<input id="stake" type="number" placeholder="Contoh 10000">
+<br>
+<button onclick="calculate()">Hitung</button>
 <p id="result"></p>
-</div>
-
-<div class="card">
-<h2>Catatan Analisis</h2>
-<p class="muted">Data kartu, corner, statistik, dan rekomendasi akan ditambahkan setelah sumber data tersedia.</p>
 </div>
 </main>
 
 <script>
+let footballData={};
+
 async function loadMatches(){
  const box=document.getElementById("matches");
  const league=document.getElementById("league").value;
- box.textContent="Memuat data...";
+ box.textContent="Memuat jadwal...";
  try{
-  const response=await fetch(
-   "https://api.football-data.org/v4/competitions/"+league+"/matches",
-   {headers:{"X-Auth-Token":"MASUKKAN_TOKEN_DI_BACKEND"}}
-  );
-  if(!response.ok) throw new Error("API "+response.status);
-  const data=await response.json();
+  const response=await fetch("./data/matches.json");
+  if(!response.ok) throw new Error("File data tidak ditemukan");
+  footballData=await response.json();
+  const matches=footballData[league];
   box.innerHTML="";
-  if(!data.matches?.length){box.textContent="Belum ada jadwal tersedia.";return;}
-  data.matches.forEach(m=>{
+  if(!Array.isArray(matches)){
+   box.textContent="Data liga belum tersedia.";
+   return;
+  }
+  if(matches.length===0){
+   box.textContent="Belum ada pertandingan.";
+   return;
+  }
+  matches.forEach(m=>{
    const div=document.createElement("div");
    div.className="match";
    const date=new Date(m.utcDate).toLocaleString("id-ID");
-   div.textContent=date+" | "+m.homeTeam.name+" vs "+m.awayTeam.name;
+   div.textContent=date+" | "+m.homeTeam.name+" vs "+m.awayTeam.name+" | "+(m.score?.fullTime?.home ?? "-")+" : "+(m.score?.fullTime?.away ?? "-");
    box.appendChild(div);
   });
- }catch(e){
-  box.textContent="Data belum terhubung. Backend diperlukan: "+e.message;
+  document.getElementById("status").textContent="Data berhasil dimuat";
+ }catch(error){
+  box.textContent="Gagal memuat data: "+error.message;
+  document.getElementById("status").textContent="Data belum tersedia";
  }
 }
+
 function calculate(){
  const odds=Number(document.getElementById("odds").value);
  const stake=Number(document.getElementById("stake").value);
- if(odds<=0||stake<=0){alert("Masukkan odds dan taruhan yang benar.");return;}
+ if(odds<=0||stake<=0){
+  alert("Masukkan odds dan taruhan yang benar");
+  return;
+ }
  document.getElementById("result").textContent=
  "Potensi pembayaran: "+(odds*stake).toLocaleString("id-ID")+
- " | Potensi keuntungan: "+((odds-1)*stake).toLocaleString("id-ID");
+ " | Keuntungan: "+((odds-1)*stake).toLocaleString("id-ID");
 }
+
+loadMatches();
 </script>
 </body>
 </html>
