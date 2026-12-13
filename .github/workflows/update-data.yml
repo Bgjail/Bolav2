@@ -1,58 +1,48 @@
 
-name: Update Data Sepak Bola
+name: Test Koneksi 1xBet
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 */6 * * *"
 
 permissions:
   contents: write
 
 jobs:
-  update:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - name: Ambil repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Ambil jadwal pertandingan
-        env:
-          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+      - name: Ambil data 1xBet
         run: |
           mkdir -p data
           node <<'NODE'
           const fs = require("fs");
 
           async function main() {
-            const leagues = ["PL", "PD", "BL1", "SA", "FL1", "CL"];
-            const results = {};
-
-            for (const league of leagues) {
-              const response = await fetch(
-                `https://api.football-data.org/v4/competitions/${league}/matches`,
-                {
-                  headers: {
-                    "X-Auth-Token": process.env.FOOTBALL_DATA_TOKEN
-                  }
+            const response = await fetch(
+              "https://fixtureodds.com/api/v1/1xbet/fixtures",
+              {
+                headers: {
+                  "Authorization": "Bearer demo"
                 }
-              );
-
-              if (!response.ok) {
-                results[league] = {
-                  error: `API error ${response.status}`
-                };
-                continue;
               }
+            );
 
-              const data = await response.json();
-              results[league] = data.matches || [];
+            const result = await response.json();
+
+            if (!response.ok) {
+              throw new Error(JSON.stringify(result));
             }
 
             fs.writeFileSync(
-              "data/matches.json",
-              JSON.stringify(results, null, 2)
+              "data/1xbet-fixtures.json",
+              JSON.stringify(result, null, 2)
             );
+
+            console.log("Koneksi berhasil!");
+            console.log("Jumlah pertandingan:", result.data?.length || 0);
           }
 
           main().catch(error => {
@@ -61,10 +51,10 @@ jobs:
           });
           NODE
 
-      - name: Simpan data ke GitHub
+      - name: Simpan hasil pengujian
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/matches.json
-          git commit -m "Update football data" || echo "Tidak ada perubahan"
+          git add data/1xbet-fixtures.json
+          git commit -m "Test 1xBet connection" || echo "Tidak ada perubahan"
           git push
