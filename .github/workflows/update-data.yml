@@ -25,7 +25,7 @@ jobs:
               "https://fixtureodds.com/api/v1/1xbet/fixtures",
               {
                 headers: {
-                  "Authorization": "Bearer demo"
+                  "Authorization": `Bearer ${process.env.FIXTUREODDS_API_KEY}`
                 }
               }
             );
