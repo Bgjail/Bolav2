@@ -4,109 +4,209 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BOLAV2 - Football Analysis</title>
+<title>BOLAV2 - 1xBet Analysis</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:#111c30;border-bottom:1px solid #263650}
+body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;background:#111c30;border-bottom:1px solid #263650}
 h1{margin:0;color:#39d98a}
-main{padding:18px;max-width:850px;margin:auto}
-.card{background:#142139;padding:17px;border-radius:14px;margin-bottom:15px}
-h2{font-size:18px}
-button,select,input{padding:12px;border-radius:8px;border:0;margin:5px 0}
-button{background:#19b978;font-weight:bold}
-select{background:#0b1220;color:white;border:1px solid #40516c}
-.match{padding:13px 0;border-bottom:1px solid #30415a}
-.muted{color:#9aabc2}
+main{padding:15px;max-width:950px;margin:auto}
+.card{background:#142139;padding:16px;border-radius:12px;margin-bottom:15px}
+.muted{color:#9aabc2;font-size:13px}
+.match{padding:14px 0;border-bottom:1px solid #30415a}
+.match h3{margin:5px 0 8px}
+.market{background:#0d192c;padding:10px;border-radius:8px;margin-top:9px}
+.selection{display:inline-block;background:#203550;color:white;border:1px solid #49617d;padding:9px;margin:4px;border-radius:7px;font-size:12px}
+button{background:#19b978;color:#06150e;font-weight:bold;border:0;padding:10px;border-radius:7px;cursor:pointer}
+button:disabled{opacity:.5}
+select,input{background:#0b1220;color:white;border:1px solid #40516c;padding:11px;border-radius:7px;margin:5px 0;max-width:100%}
+.remove{background:#743d48;color:white}
+.pick{padding:9px;border-bottom:1px solid #30415a;font-size:13px}
+.green{color:#39d98a}
 </style>
 </head>
 <body>
 <header>
 <h1>BOLAV2 ⚽</h1>
-<p>Football Analysis & Bet Builder</p>
+<p>1xBet Match Analysis & Bet Builder</p>
 </header>
 <main>
 <div class="card">
 <h2>Dashboard</h2>
-<p class="muted">Pusat analisis pertandingan sepak bola.</p>
-<p id="status">Memuat data...</p>
+<p id="status" class="muted">Memuat data 1xBet...</p>
+<p id="updated" class="muted"></p>
 </div>
 
 <div class="card">
 <h2>Jadwal Pertandingan</h2>
-<select id="league">
-<option value="PL">Premier League</option>
-<option value="PD">La Liga</option>
-<option value="BL1">Bundesliga</option>
-<option value="SA">Serie A</option>
-<option value="FL1">Ligue 1</option>
-<option value="CL">Champions League</option>
-</select>
-<button onclick="loadMatches()">Tampilkan Jadwal</button>
-<div id="matches" class="muted">Memuat...</div>
+<input id="search" placeholder="Cari nama tim atau liga..." style="width:100%">
+<button id="reload">Muat ulang data</button>
+<div id="matches" class="muted">Memuat pertandingan...</div>
 </div>
 
 <div class="card">
 <h2>Bet Builder</h2>
-<label>Odds gabungan</label>
-<input id="odds" type="number" step="0.01" placeholder="Contoh 2.50">
-<br>
-<label>Jumlah taruhan</label>
+<div id="picks" class="muted">Belum ada pilihan.</div>
+<p>Total odds: <strong class="green" id="totalOdds">1.00</strong></p>
+<label>Jumlah taruhan</label><br>
 <input id="stake" type="number" placeholder="Contoh 10000">
-<br>
-<button onclick="calculate()">Hitung</button>
+<button id="calculate">Hitung pembayaran</button>
 <p id="result"></p>
+<button id="clear" class="remove">Hapus semua pilihan</button>
 </div>
 </main>
 
 <script>
-let footballData={};
+let fixtures=[];
+let selected=[];
 
-async function loadMatches(){
- const box=document.getElementById("matches");
- const league=document.getElementById("league").value;
- box.textContent="Memuat jadwal...";
+const $=id=>document.getElementById(id);
+
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function formatDate(value){
+ if(!value)return "Waktu belum tersedia";
+ const d=new Date(value);
+ return isNaN(d)?"Waktu belum tersedia":d.toLocaleString("id-ID");
+}
+
+async function loadData(){
+ $("status").textContent="Mengambil data pertandingan...";
+ $("matches").textContent="Memuat...";
  try{
-  const response=await fetch("./data/matches.json");
-  if(!response.ok) throw new Error("File data tidak ditemukan");
-  footballData=await response.json();
-  const matches=footballData[league];
-  box.innerHTML="";
-  if(!Array.isArray(matches)){
-   box.textContent="Data liga belum tersedia.";
-   return;
-  }
-  if(matches.length===0){
-   box.textContent="Belum ada pertandingan.";
-   return;
-  }
-  matches.forEach(m=>{
-   const div=document.createElement("div");
-   div.className="match";
-   const date=new Date(m.utcDate).toLocaleString("id-ID");
-   div.textContent=date+" | "+m.homeTeam.name+" vs "+m.awayTeam.name+" | "+(m.score?.fullTime?.home ?? "-")+" : "+(m.score?.fullTime?.away ?? "-");
-   box.appendChild(div);
-  });
-  document.getElementById("status").textContent="Data berhasil dimuat";
- }catch(error){
-  box.textContent="Gagal memuat data: "+error.message;
-  document.getElementById("status").textContent="Data belum tersedia";
+  const response=await fetch("./data/1xbet-fixtures.json?t="+Date.now());
+  if(!response.ok)throw new Error("File data tidak ditemukan");
+  const json=await response.json();
+  fixtures=Array.isArray(json.data)?json.data:[];
+  $("updated").textContent="Pembaruan: "+(json.meta?.updatedAt||"Tidak tersedia");
+  $("status").textContent="Berhasil memuat "+fixtures.length+" pertandingan.";
+  renderMatches();
+ }catch(e){
+  $("status").textContent="Gagal memuat data: "+e.message;
+  $("matches").textContent="Periksa file data/1xbet-fixtures.json.";
  }
 }
 
-function calculate(){
- const odds=Number(document.getElementById("odds").value);
- const stake=Number(document.getElementById("stake").value);
- if(odds<=0||stake<=0){
-  alert("Masukkan odds dan taruhan yang benar");
+function renderMatches(){
+ const query=$("search").value.toLowerCase().trim();
+ const box=$("matches");
+ box.innerHTML="";
+ const filtered=fixtures.filter(f=>
+  `${f.home||""} ${f.away||""} ${f.league?.name||""}`.toLowerCase().includes(query)
+ );
+ if(!filtered.length){
+  box.textContent="Tidak ada pertandingan yang cocok.";
   return;
  }
- document.getElementById("result").textContent=
- "Potensi pembayaran: "+(odds*stake).toLocaleString("id-ID")+
- " | Keuntungan: "+((odds-1)*stake).toLocaleString("id-ID");
+
+ filtered.forEach(f=>{
+  const fi=fixtures.indexOf(f);
+  const div=document.createElement("div");
+  div.className="match";
+  const markets=Array.isArray(f.markets)?f.markets:[];
+  let html=`<p class="muted">${safe(f.league?.name||"Liga tidak diketahui")} · ${safe(formatDate(f.startsAt))}</p>
+  <h3>${safe(f.home)} vs ${safe(f.away)}</h3>
+  <p class="muted">Status: ${safe(f.status||"Tidak tersedia")} · ${markets.length} pasar</p>`;
+
+  if(!markets.length){
+   html+=`<p class="muted">Data pasar belum tersedia untuk pertandingan ini.</p>`;
+  }
+
+  markets.forEach((m,mi)=>{
+   const selections=Array.isArray(m.selections)?m.selections:[];
+   if(!selections.length)return;
+   html+=`<div class="market"><strong>${safe(m.name||"Pasar")}</strong>
+   <p class="muted">Periode: ${safe(m.period??"-")}</p>`;
+   selections.forEach((s,si)=>{
+    const price=Number(s.price);
+    const disabled=s.blocked===true||!Number.isFinite(price)||price<=1;
+    html+=`<button class="selection add"
+    data-fi="${fi}" data-mi="${mi}" data-si="${si}"
+    ${disabled?"disabled":""}>
+    ${safe(s.name)} ${s.line!=null?"("+safe(s.line)+")":""}
+    · ${Number.isFinite(price)?price.toFixed(2):"N/A"}
+    </button>`;
+   });
+   html+="</div>";
+  });
+  div.innerHTML=html;
+  box.appendChild(div);
+ });
 }
 
-loadMatches();
+function addPick(fi,mi,si){
+ const f=fixtures[fi],m=f?.markets?.[mi],s=m?.selections?.[si];
+ if(!f||!m||!s||s.blocked||!Number.isFinite(Number(s.price)))return;
+ selected.push({
+  fixture:f.home+" vs "+f.away,
+  market:m.name,
+  selection:s.name+(s.line!=null?" ("+s.line+")":""),
+  price:Number(s.price)
+ });
+ renderPicks();
+}
+
+function renderPicks(){
+ $("picks").innerHTML="";
+ if(!selected.length){
+  $("picks").textContent="Belum ada pilihan.";
+ }else{
+  selected.forEach((p,i)=>{
+   const div=document.createElement("div");
+   div.className="pick";
+   div.innerHTML=`<strong>${safe(p.fixture)}</strong><br>
+   ${safe(p.market)}: ${safe(p.selection)}
+   <span class="green"> @ ${p.price.toFixed(2)}</span>
+   <button class="remove" data-remove="${i}">Hapus</button>`;
+   $("picks").appendChild(div);
+  });
+ }
+ const total=selected.reduce((a,p)=>a*p.price,1);
+ $("totalOdds").textContent=total.toFixed(2);
+ $("result").textContent="";
+}
+
+$("matches").addEventListener("click",e=>{
+ const b=e.target.closest(".add");
+ if(b)addPick(Number(b.dataset.fi),Number(b.dataset.mi),Number(b.dataset.si));
+});
+
+$("picks").addEventListener("click",e=>{
+ const b=e.target.closest("[data-remove]");
+ if(b){
+  selected.splice(Number(b.dataset.remove),1);
+  renderPicks();
+ }
+});
+
+$("reload").addEventListener("click",loadData);
+$("search").addEventListener("input",renderMatches);
+$("clear").addEventListener("click",()=>{
+ selected=[];
+ renderPicks();
+});
+
+$("calculate").addEventListener("click",()=>{
+ if(!selected.length){
+  $("result").textContent="Pilih pasar terlebih dahulu.";
+  return;
+ }
+ const stake=Number($("stake").value);
+ if(!Number.isFinite(stake)||stake<=0){
+  $("result").textContent="Masukkan jumlah taruhan yang benar.";
+  return;
+ }
+ const odds=selected.reduce((a,p)=>a*p.price,1);
+ $("result").textContent=
+ "Potensi pembayaran: "+(odds*stake).toLocaleString("id-ID")+
+ " | Potensi keuntungan: "+((odds-1)*stake).toLocaleString("id-ID");
+});
+
+loadData();
 </script>
 </body>
 </html>
