@@ -1,0 +1,718 @@
+{
+  "data": [
+    {
+      "id": "ev_iq4cqy3sg2ba",
+      "league": {
+        "id": "lg_c6yr6xg44wbl",
+        "name": "India. Delhi. Premier League"
+      },
+      "home": "Indian Air Force",
+      "away": "Noida City",
+      "startsAt": "2026-12-14T06:30:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T06:02:18.839Z"
+    },
+    {
+      "id": "ev_6g5zcopc5eku",
+      "league": {
+        "id": "lg_vcwqff5txary",
+        "name": "Indonesia. Super League"
+      },
+      "home": "PSIM Yogyakarta",
+      "away": "Arema",
+      "startsAt": "2026-12-14T08:30:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:49:01.577Z"
+    },
+    {
+      "id": "ev_k2guq334eo22",
+      "league": {
+        "id": "lg_vcwqff5txary",
+        "name": "Indonesia. Super League"
+      },
+      "home": "Persita Tangerang",
+      "away": "Bhayangkara",
+      "startsAt": "2026-12-14T08:30:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:43:35.529Z"
+    },
+    {
+      "id": "ev_2qtuv7xwj2yr",
+      "league": {
+        "id": "lg_claeleadokwq",
+        "name": "India. I-League"
+      },
+      "home": "Rajasthan United",
+      "away": "Bengaluru United",
+      "startsAt": "2026-12-14T09:30:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T05:53:37.156Z"
+    },
+    {
+      "id": "ev_4brt2g4gjqpz",
+      "league": {
+        "id": "lg_3foiz7zwv2or",
+        "name": "Ukraine. Premier League 2"
+      },
+      "home": "Veres Rivne U21",
+      "away": "Kharkiv U21",
+      "startsAt": "2026-12-14T10:00:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T06:03:51.354Z"
+    },
+    {
+      "id": "ev_lutokpjm2v7o",
+      "league": {
+        "id": "lg_3foiz7zwv2or",
+        "name": "Ukraine. Premier League 2"
+      },
+      "home": "Polissya Zhytomyr U21",
+      "away": "Chornomorets Odesa U21",
+      "startsAt": "2026-12-14T10:00:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T05:55:43.014Z"
+    },
+    {
+      "id": "ev_t3sfjngebfye",
+      "league": {
+        "id": "lg_3foiz7zwv2or",
+        "name": "Ukraine. Premier League 2"
+      },
+      "home": "Kolos Kovalivka U21",
+      "away": "Zorya Luhansk U21",
+      "startsAt": "2026-12-14T10:00:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T05:58:50.334Z"
+    },
+    {
+      "id": "ev_jg43442lgf4x",
+      "league": {
+        "id": "lg_xzue2tdviikg",
+        "name": "Armenia. Premier League"
+      },
+      "home": "Van",
+      "away": "Alashkert",
+      "startsAt": "2026-12-14T10:30:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:58:53.499Z"
+    },
+    {
+      "id": "ev_jalbhymf5a73",
+      "league": {
+        "id": "lg_xzue2tdviikg",
+        "name": "Armenia. Premier League"
+      },
+      "home": "Ararat - Armenia",
+      "away": "Ararat Yerevan",
+      "startsAt": "2026-12-14T11:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:55:13.354Z"
+    },
+    {
+      "id": "ev_vluuhqqh355n",
+      "league": {
+        "id": "lg_hp3c4ejnli64",
+        "name": "Ukraine. Premier League"
+      },
+      "home": "Obolon Kyiv",
+      "away": "Epicentr",
+      "startsAt": "2026-12-14T11:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:48:35.437Z"
+    },
+    {
+      "id": "ev_2qovg564gc3m",
+      "league": {
+        "id": "lg_vcwqff5txary",
+        "name": "Indonesia. Super League"
+      },
+      "home": "Persik Kediri",
+      "away": "Persijap Jepara",
+      "startsAt": "2026-12-14T12:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:43:39.278Z"
+    },
+    {
+      "id": "ev_bdtygqge5t6b",
+      "league": {
+        "id": "lg_gv2bmaq5v4r7",
+        "name": "Championship Congo DR. League 1"
+      },
+      "home": "New Jak",
+      "away": "AS Maniema Union",
+      "startsAt": "2026-12-14T12:00:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T06:00:26.285Z"
+    },
+    {
+      "id": "ev_bors4b6lp5qb",
+      "league": {
+        "id": "lg_vcwqff5txary",
+        "name": "Indonesia. Super League"
+      },
+      "home": "Persib Bandung",
+      "away": "PSS Sleman",
+      "startsAt": "2026-12-14T12:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T06:00:54.196Z"
+    },
+    {
+      "id": "ev_xbrhengeuqff",
+      "league": {
+        "id": "lg_pb4gaaln5t6k",
+        "name": "Saudi Arabia. Division 1"
+      },
+      "home": "Al-Saqer",
+      "away": "Al Zulfi",
+      "startsAt": "2026-12-14T12:15:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T05:56:29.452Z"
+    },
+    {
+      "id": "ev_izcykqcjx7lk",
+      "league": {
+        "id": "lg_pb4gaaln5t6k",
+        "name": "Saudi Arabia. Division 1"
+      },
+      "home": "Al-Ta'ee",
+      "away": "Al-Najma Unaizah",
+      "startsAt": "2026-12-14T12:20:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T05:55:55.358Z"
+    },
+    {
+      "id": "ev_ex7hfroyqot3",
+      "league": {
+        "id": "lg_u7pjsyhunl6u",
+        "name": "Uganda. Premier League"
+      },
+      "home": "Kataka",
+      "away": "Ntugasaze",
+      "startsAt": "2026-12-14T13:00:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T05:52:41.348Z"
+    },
+    {
+      "id": "ev_hio3syfbgabi",
+      "league": {
+        "id": "lg_lnavlfrc3r46",
+        "name": "Iran. Pro League"
+      },
+      "home": "Sanat Naft Abadan",
+      "away": "Gol Gohar",
+      "startsAt": "2026-12-14T13:00:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T05:56:30.291Z"
+    },
+    {
+      "id": "ev_hmbkdf5dtded",
+      "league": {
+        "id": "lg_kuwamc6vkoag",
+        "name": "Cuba. Liga de Barrios"
+      },
+      "home": "UCCFD Manuel Fajardo",
+      "away": "Dragones del Cerro",
+      "startsAt": "2026-12-14T13:00:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T05:47:16.903Z"
+    },
+    {
+      "id": "ev_kqlbqnc7cqat",
+      "league": {
+        "id": "lg_u7pjsyhunl6u",
+        "name": "Uganda. Premier League"
+      },
+      "home": "Kampala Capital City Authority",
+      "away": "Entebbe UPPC",
+      "startsAt": "2026-12-14T13:00:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T06:04:00.312Z"
+    },
+    {
+      "id": "ev_ozjrlyimc5qw",
+      "league": {
+        "id": "lg_xeomkai47dsi",
+        "name": "Greece. SuperLeague 2"
+      },
+      "home": "Anagennisi Karditsa",
+      "away": "Nestos Chrysoupoli",
+      "startsAt": "2026-12-14T13:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:48:52.821Z"
+    },
+    {
+      "id": "ev_sjo6pbbbuurj",
+      "league": {
+        "id": "lg_u7pjsyhunl6u",
+        "name": "Uganda. Premier League"
+      },
+      "home": "Uganda Police",
+      "away": "Bul",
+      "startsAt": "2026-12-14T13:00:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T05:51:24.163Z"
+    },
+    {
+      "id": "ev_txmftcdjlu7w",
+      "league": {
+        "id": "lg_hqgl4xuevhxp",
+        "name": "Italy. Serie D"
+      },
+      "home": "ChievoVerona",
+      "away": "ASD Villa D'Alme",
+      "startsAt": "2026-12-14T13:30:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T05:51:57.847Z"
+    },
+    {
+      "id": "ev_flzqn4smijaq",
+      "league": {
+        "id": "lg_xi57mqq7k5nw",
+        "name": "India. Super League"
+      },
+      "home": "Kerala Blasters",
+      "away": "Punjab FC",
+      "startsAt": "2026-12-14T14:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:56:23.091Z"
+    },
+    {
+      "id": "ev_riwto7f7fywi",
+      "league": {
+        "id": "lg_bl77m2ol3yno",
+        "name": "Algeria. Ligue 1"
+      },
+      "home": "Ben Aknoun",
+      "away": "MC Alger",
+      "startsAt": "2026-12-14T14:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:49:49.444Z"
+    },
+    {
+      "id": "ev_qidyyc5jbrru",
+      "league": {
+        "id": "lg_qtxvos4yrge2",
+        "name": "Kuwait. Premier League"
+      },
+      "home": "Al Kuwait SC",
+      "away": "Al Fahaheel",
+      "startsAt": "2026-12-14T14:20:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T05:52:40.495Z"
+    },
+    {
+      "id": "ev_e5ade2662unp",
+      "league": {
+        "id": "lg_7rw6nqtk7nhp",
+        "name": "Cameroon. Elite One"
+      },
+      "home": "Abong Mbang",
+      "away": "Panthere du Nde",
+      "startsAt": "2026-12-14T14:30:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T05:58:59.068Z"
+    },
+    {
+      "id": "ev_zley5qw5ksf2",
+      "league": {
+        "id": "lg_kuwamc6vkoag",
+        "name": "Cuba. Liga de Barrios"
+      },
+      "home": "Real Castilla Kholy",
+      "away": "Juvenil Plaza",
+      "startsAt": "2026-12-14T15:15:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T05:52:08.519Z"
+    },
+    {
+      "id": "ev_3m2xjfp23khy",
+      "league": {
+        "id": "lg_hp3c4ejnli64",
+        "name": "Ukraine. Premier League"
+      },
+      "home": "Karpaty Lviv",
+      "away": "Kryvbas",
+      "startsAt": "2026-12-14T16:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:55:32.821Z"
+    },
+    {
+      "id": "ev_fqpwbhovoo2k",
+      "league": {
+        "id": "lg_eyury6tcsw4p",
+        "name": "Tanzania. Premier League"
+      },
+      "home": "Azam",
+      "away": "Dodoma",
+      "startsAt": "2026-12-14T16:00:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T06:02:01.845Z"
+    },
+    {
+      "id": "ev_n4wst34pvbyl",
+      "league": {
+        "id": "lg_ibr2lt7nj7lt",
+        "name": "Bahrain. Second Division"
+      },
+      "home": "Budaiya",
+      "away": "Bouri",
+      "startsAt": "2026-12-14T16:00:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T06:03:11.508Z"
+    },
+    {
+      "id": "ev_xjo24rx5gzqi",
+      "league": {
+        "id": "lg_ibr2lt7nj7lt",
+        "name": "Bahrain. Second Division"
+      },
+      "home": "Al-Ittihad Bahrain",
+      "away": "Etehad Al Reef",
+      "startsAt": "2026-12-14T16:00:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T05:56:57.718Z"
+    },
+    {
+      "id": "ev_zoukl6dl3wkd",
+      "league": {
+        "id": "lg_ibr2lt7nj7lt",
+        "name": "Bahrain. Second Division"
+      },
+      "home": "Isa Town",
+      "away": "Qalali Club",
+      "startsAt": "2026-12-14T16:00:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T06:00:09.038Z"
+    },
+    {
+      "id": "ev_3qypph3awmyc",
+      "league": {
+        "id": "lg_qtxvos4yrge2",
+        "name": "Kuwait. Premier League"
+      },
+      "home": "Al-Sahel Kuwait",
+      "away": "Al Jahra Kuwait",
+      "startsAt": "2026-12-14T16:35:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T06:00:24.317Z"
+    },
+    {
+      "id": "ev_36b7mufnur4t",
+      "league": {
+        "id": "lg_m7kqb64tjybz",
+        "name": "Greece. SuperLeague"
+      },
+      "home": "Kifisias",
+      "away": "OFI Crete",
+      "startsAt": "2026-12-14T17:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T06:01:41.210Z"
+    },
+    {
+      "id": "ev_biascsefpj3d",
+      "league": {
+        "id": "lg_mn2lpeaarcz3",
+        "name": "Cyprus. First Division"
+      },
+      "home": "Pafos",
+      "away": "Karmiotissa Pano Polemidion",
+      "startsAt": "2026-12-14T17:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:56:59.376Z"
+    },
+    {
+      "id": "ev_ikcrslt2w6mp",
+      "league": {
+        "id": "lg_xh6pd7vhftlw",
+        "name": "Turkey. SuperLiga"
+      },
+      "home": "Gaziantep",
+      "away": "Besiktas",
+      "startsAt": "2026-12-14T17:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T06:02:54.825Z"
+    },
+    {
+      "id": "ev_kbwnhmwnnvwf",
+      "league": {
+        "id": "lg_mkmh6az3tmtm",
+        "name": "Croatia. HNL"
+      },
+      "home": "NK Lokomotiva",
+      "away": "Dinamo Zagreb",
+      "startsAt": "2026-12-14T17:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:50:49.467Z"
+    },
+    {
+      "id": "ev_paoeo25eb3u3",
+      "league": {
+        "id": "lg_p2km63x4g34a",
+        "name": "Turkey. TFF 1. Lig"
+      },
+      "home": "Vanspor",
+      "away": "Esenler Erokspor",
+      "startsAt": "2026-12-14T17:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T06:00:20.442Z"
+    },
+    {
+      "id": "ev_tmpn6h437sh3",
+      "league": {
+        "id": "lg_ski66yimev4m",
+        "name": "Poland Championship. Liga 1"
+      },
+      "home": "Chrobry Glogow",
+      "away": "Stal Rzeszow",
+      "startsAt": "2026-12-14T17:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T06:03:07.364Z"
+    },
+    {
+      "id": "ev_qhtqgt4gm3wv",
+      "league": {
+        "id": "lg_ckt6uztjeyhn",
+        "name": "Italy. Serie A"
+      },
+      "home": "Atalanta",
+      "away": "Genoa",
+      "startsAt": "2026-12-14T17:30:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "shots_on_target",
+        "shots",
+        "corners",
+        "yellow_cards"
+      ],
+      "pricedAt": "2026-12-14T06:00:56.294Z"
+    },
+    {
+      "id": "ev_tkgqq5n6wsjy",
+      "league": {
+        "id": "lg_wg54r7ug42wm",
+        "name": "Romania. Liga 1"
+      },
+      "home": "Otelul Galati",
+      "away": "Petrolul Ploiesti",
+      "startsAt": "2026-12-14T17:30:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T06:02:05.237Z"
+    },
+    {
+      "id": "ev_4my2byyxjjsq",
+      "league": {
+        "id": "lg_73cg5qgyajiz",
+        "name": "Portugal. Segunda Liga"
+      },
+      "home": "S.L. Benfica II",
+      "away": "Vizela",
+      "startsAt": "2026-12-14T18:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:44:00.498Z"
+    },
+    {
+      "id": "ev_daveax4kp4to",
+      "league": {
+        "id": "lg_nfrim33lovb6",
+        "name": "Poland. Ekstraklasa"
+      },
+      "home": "Piast Gliwice",
+      "away": "Zaglebie Lubin",
+      "startsAt": "2026-12-14T18:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:57:48.382Z"
+    },
+    {
+      "id": "ev_evcm6myiptqm",
+      "league": {
+        "id": "lg_4vvh6djv5jnz",
+        "name": "Denmark. Landspokal"
+      },
+      "home": "Nordsjaelland",
+      "away": "Lyngby",
+      "startsAt": "2026-12-14T18:00:00.000Z",
+      "status": "scheduled",
+      "families": [],
+      "pricedAt": "2026-12-14T05:47:37.552Z"
+    },
+    {
+      "id": "ev_gynrgigy473o",
+      "league": {
+        "id": "lg_3sae7js35pch",
+        "name": "Israel. Premier League"
+      },
+      "home": "Hapoel Haifa",
+      "away": "Hapoel Be'er Sheva",
+      "startsAt": "2026-12-14T18:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:48:33.316Z"
+    },
+    {
+      "id": "ev_yzjisszamg2w",
+      "league": {
+        "id": "lg_sqheurbfwddc",
+        "name": "Czech Republic. Chance Liga"
+      },
+      "home": "Teplice",
+      "away": "AC Sparta Prague",
+      "startsAt": "2026-12-14T18:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:57:22.665Z"
+    },
+    {
+      "id": "ev_773v5gb6xj2b",
+      "league": {
+        "id": "lg_3sae7js35pch",
+        "name": "Israel. Premier League"
+      },
+      "home": "Beitar Jerusalem",
+      "away": "Hapoel Tel Aviv",
+      "startsAt": "2026-12-14T18:30:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:53:35.626Z"
+    },
+    {
+      "id": "ev_d3xw2it4xfiz",
+      "league": {
+        "id": "lg_ymhfbehb6etg",
+        "name": "Hungary. NB I"
+      },
+      "home": "Ferencvarosi",
+      "away": "Puskas Akademia",
+      "startsAt": "2026-12-14T18:30:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:58:47.142Z"
+    },
+    {
+      "id": "ev_roivsznmma5r",
+      "league": {
+        "id": "lg_73cg5qgyajiz",
+        "name": "Portugal. Segunda Liga"
+      },
+      "home": "Felgueiras 1932",
+      "away": "S.C.U. Torreense",
+      "startsAt": "2026-12-14T18:45:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T05:47:07.467Z"
+    },
+    {
+      "id": "ev_essopg5ifby3",
+      "league": {
+        "id": "lg_hpixtj2jdvn2",
+        "name": "Netherlands. Eerste Divisie"
+      },
+      "home": "Volendam",
+      "away": "Eindhoven",
+      "startsAt": "2026-12-14T19:00:00.000Z",
+      "status": "scheduled",
+      "families": [
+        "corners"
+      ],
+      "pricedAt": "2026-12-14T06:00:35.055Z"
+    }
+  ],
+  "meta": {
+    "site": "1xbet",
+    "count": 50,
+    "nextCursor": "WyIyMDI2LTEyLTE0VDE5OjAwOjAwLjAwMFoiLCJldl9lc3NvcGc1aWZieTMiXQ"
+  }
+}
