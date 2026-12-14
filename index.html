@@ -4,14 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BOLAV2 Football</title>
+<title>BOLAV2 - Football Center</title>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#0b111b;--panel:#151f2d;--panel2:#1c2939;--line:#29384a;--green:#39d98a;--muted:#91a0b3;--white:#f3f6fa}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif;padding-bottom:78px}
-header{padding:18px 16px 12px;background:#101a27;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
-.brand{font-size:25px;font-weight:900;color:var(--green);letter-spacing:1px}
-.sub{font-size:12px;color:var(--muted);margin-top:4px}
+:root{--bg:#0b111b;--panel:#151f2d;--panel2:#202d3d;--line:#2b3b4e;--green:#39d98a;--muted:#91a0b3;--white:#f3f6fa}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif;padding-bottom:80px}
+header{padding:17px;background:#101a27;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.brand{font-size:25px;font-weight:900;color:var(--green)}
+.sub{font-size:11px;color:var(--muted);margin-top:4px}
 main{max-width:850px;margin:auto;padding:14px}
 .page{display:none}.page.active{display:block}
 h2{font-size:19px;margin:8px 0 14px}
@@ -19,51 +19,59 @@ h3{font-size:15px;margin:0 0 10px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:13px}
 .muted{color:var(--muted);font-size:12px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.search{width:100%;background:var(--panel2);border:1px solid var(--line);padding:13px;color:white;border-radius:9px;margin:10px 0}
+.search,input{width:100%;background:var(--panel2);border:1px solid var(--line);padding:12px;color:white;border-radius:9px}
+.search{margin:12px 0}
 .tabs{display:flex;gap:8px;overflow:auto;margin:12px 0}
 .pill{border:1px solid var(--line);background:var(--panel2);color:white;padding:9px 13px;border-radius:20px;white-space:nowrap;font-size:12px}
 .pill.active{background:#174b38;border-color:var(--green);color:var(--green)}
-.match{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;margin:9px 0}
-.league{font-size:11px;color:var(--muted);margin-bottom:10px}
+.league-group{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+.league-group summary{padding:15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--green);list-style:none}
+.league-group summary::-webkit-details-marker{display:none}
+.match{padding:14px 12px;border-top:1px solid var(--line)}
 .teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
 .team{text-align:center;font-size:13px;font-weight:bold}
-.crest{width:34px;height:34px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;margin:0 auto 7px;color:var(--green);font-weight:bold}
+.crest{width:35px;height:35px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;margin:0 auto 7px;color:var(--green);font-weight:bold}
 .vs{color:var(--muted);font-size:12px}
 .time{text-align:center;color:var(--muted);font-size:11px;margin-top:10px}
 button{border:0;border-radius:9px;padding:11px 13px;background:var(--green);color:#07150e;font-weight:bold;cursor:pointer}
 button.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}
-button:disabled{opacity:.5}
-.wide{width:100%;margin-top:10px}
+button.wide{width:100%;margin-top:10px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#101a27;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:10}
 .nav{background:none;color:var(--muted);font-size:10px;padding:5px;min-width:20%;font-weight:normal}
 .nav b{display:block;font-size:19px;margin-bottom:4px}
 .nav.active{color:var(--green)}
-.stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.stat{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
 .green{color:var(--green)}
 .big{font-size:25px;font-weight:bold}
-input{background:var(--panel2);border:1px solid var(--line);color:white;padding:12px;border-radius:8px}
 .pick{border-bottom:1px solid var(--line);padding:12px 0;font-size:13px}
 .empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
+
 <header>
  <div class="brand">BOLAV2 ⚽</div>
- <div class="sub">FOOTBALL • MATCH CENTER • ANALYSIS</div>
+ <div class="sub">FOOTBALL CENTER · MATCH ANALYSIS</div>
 </header>
 
 <main>
 <section id="home" class="page active">
  <div class="row">
-  <div><h2>Pertandingan</h2><div class="muted" id="status">Memuat data...</div></div>
-  <span class="green">● LIVE DATA</span>
+  <div>
+   <h2>Pertandingan</h2>
+   <div class="muted" id="status">Memuat data...</div>
+  </div>
+  <span class="green">● DATA</span>
  </div>
- <input class="search" id="search" placeholder="Cari tim atau liga...">
+
+ <input class="search" id="search" placeholder="Cari klub atau liga...">
+
  <div class="tabs">
   <button class="pill active" data-filter="all">Semua</button>
   <button class="pill" data-filter="today">Hari ini</button>
   <button class="pill" data-filter="selected">Pilihan saya</button>
  </div>
+
  <div id="matches"></div>
 </section>
 
@@ -76,38 +84,41 @@ input{background:var(--panel2);border:1px solid var(--line);color:white;padding:
  <h2>Analisis pertandingan</h2>
  <div class="card">
   <h3>Mesin analisis BOLAV2</h3>
-  <p class="muted">Analisis statistik akan menggunakan data yang benar-benar tersedia. Sistem tidak akan mengarang statistik.</p>
+  <p class="muted">Sistem hanya akan menggunakan statistik yang benar-benar tersedia.</p>
   <div class="stat"><span>Jadwal dan odds</span><span class="green">Terhubung</span></div>
-  <div class="stat"><span>Performa 5–10 laga</span><span id="formStatus">Belum terhubung</span></div>
-  <div class="stat"><span>Statistik gol</span><span id="goalStatus">Belum terhubung</span></div>
-  <div class="stat"><span>Kartu kuning</span><span id="cardStatus">Belum terhubung</span></div>
-  <div class="stat"><span>Tendangan sudut</span><span id="cornerStatus">Belum terhubung</span></div>
+  <div class="stat"><span>Performa 5–10 laga</span><span>Belum terhubung</span></div>
+  <div class="stat"><span>Statistik gol</span><span>Belum terhubung</span></div>
+  <div class="stat"><span>Kartu kuning</span><span>Belum terhubung</span></div>
+  <div class="stat"><span>Tendangan sudut</span><span>Belum terhubung</span></div>
  </div>
  <div class="card">
-  <h3>Prinsip rekomendasi</h3>
-  <p class="muted">Prioritas risiko sedang. Pasar hanya direkomendasikan jika data pendukung tersedia dan cukup kuat. Odds saja tidak dianggap sebagai bukti statistik.</p>
+  <h3>Standar rekomendasi</h3>
+  <p class="muted">Prioritas risiko sedang. Rekomendasi harus didukung statistik, kondisi tim, dan harga pasar. Odds saja bukan bukti bahwa pilihan aman.</p>
  </div>
 </section>
 
 <section id="builder" class="page">
- <h2>Akumulator saya</h2>
+ <h2>Akumulator</h2>
  <div class="card">
-  <div class="row"><h3>Pertandingan terpilih</h3><span id="selectedCount" class="green">0 laga</span></div>
-  <p class="muted">Pilih laga di Beranda, lalu buat akumulator berdasarkan pasar yang tersedia.</p>
+  <div class="row">
+   <h3>Pertandingan terpilih</h3>
+   <span id="selectedCount" class="green">0 laga</span>
+  </div>
   <button class="wide" onclick="build()">BUAT AKUMULATOR</button>
  </div>
+
  <div class="card">
   <h3>Rekomendasi pilihan</h3>
-  <div id="builderStatus" class="muted">Belum ada akumulator.</div>
+  <div id="builderStatus" class="muted">Belum ada pilihan.</div>
   <div id="picks"></div>
   <div class="stat"><span>Total odds</span><strong id="totalOdds" class="green big">1.00</strong></div>
   <label class="muted">Modal taruhan (Rp)</label>
-  <input id="stake" type="number" placeholder="Contoh 50000" style="width:100%;margin-top:7px">
+  <input id="stake" type="number" placeholder="Contoh 50000" style="margin-top:7px">
   <div class="stat"><span>Potensi pembayaran</span><strong id="payout">Rp0</strong></div>
   <div class="stat"><span>Potensi keuntungan</span><strong id="profit" class="green">Rp0</strong></div>
   <button class="secondary wide" onclick="clearBuilder()">Hapus pilihan</button>
  </div>
- <p class="muted">Potensi pembayaran bukan jaminan kemenangan. Periksa kembali pilihan dan odds di bookmaker.</p>
+ <p class="muted">Hasil perhitungan adalah potensi, bukan jaminan kemenangan.</p>
 </section>
 </main>
 
@@ -127,67 +138,111 @@ let current=null;
 const $=id=>document.getElementById(id);
 
 function safe(v){
- return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
+
 function date(v){
  const d=new Date(v);
- return v&&!isNaN(d)?d.toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"Jadwal tidak tersedia";
+ return v&&!isNaN(d)
+ ?d.toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})
+ :"Jadwal tidak tersedia";
 }
+
 function showPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  $(id).classList.add("active");
  document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===id));
  window.scrollTo(0,0);
 }
+
 async function load(){
  try{
   const r=await fetch("./data/1xbet-fixtures.json?t="+Date.now());
-  if(!r.ok)throw Error("Data pertandingan tidak ditemukan");
+  if(!r.ok)throw Error("File data tidak ditemukan");
   const j=await r.json();
   fixtures=j.data||[];
   $("status").textContent=fixtures.length+" pertandingan tersedia";
   renderMatches();
  }catch(e){
-  $("status").textContent="Gagal memuat data: "+e.message;
-  $("matches").innerHTML='<div class="empty">Data belum dapat dimuat. Periksa koneksi data.</div>';
+  $("status").textContent="Gagal memuat: "+e.message;
+  $("matches").innerHTML='<div class="empty">Data pertandingan belum dapat dimuat.</div>';
  }
 }
+
 function renderMatches(){
  const q=$("search").value.toLowerCase();
- const box=$("matches");
- box.innerHTML="";
- let count=0;
+ const groups={};
+
  fixtures.forEach((f,i)=>{
-  const league=f.league?.name||"Kompetisi";
+  const league=f.league?.name||"Liga lainnya";
   const text=(f.home+" "+f.away+" "+league).toLowerCase();
+
   if(!text.includes(q))return;
   if(filter==="selected"&&!chosen.has(i))return;
+
   if(filter==="today"){
-   const d=new Date(f.startsAt),now=new Date();
-   if(isNaN(d)||d.toDateString()!==now.toDateString())return;
+   const d=new Date(f.startsAt);
+   if(isNaN(d)||d.toDateString()!==new Date().toDateString())return;
   }
-  count++;
-  const el=document.createElement("div");
-  el.className="match";
-  el.innerHTML=`
-   <div class="row league"><span>${safe(league)}</span><span>${chosen.has(i)?"✓ DIPILIH":""}</span></div>
-   <div class="teams">
-    <div class="team"><div class="crest">${safe((f.home||"?").slice(0,2).toUpperCase())}</div>${safe(f.home)}</div>
-    <div class="vs">VS</div>
-    <div class="team"><div class="crest">${safe((f.away||"?").slice(0,2).toUpperCase())}</div>${safe(f.away)}</div>
-   </div>
-   <div class="time">${safe(date(f.startsAt))}</div>
-   <div class="row" style="margin-top:12px">
-    <button class="secondary" data-detail="${i}">Detail</button>
-    <button data-select="${i}">${chosen.has(i)?"Hapus pilihan":"Pilih laga"}</button>
-   </div>`;
-  box.appendChild(el);
+
+  if(!groups[league])groups[league]=[];
+  groups[league].push({f,i});
  });
- if(!count)box.innerHTML='<div class="empty">Tidak ada pertandingan ditemukan.</div>';
+
+ const box=$("matches");
+ box.innerHTML="";
+
+ Object.keys(groups).sort((a,b)=>a.localeCompare(b)).forEach(league=>{
+  groups[league].sort((a,b)=>new Date(a.f.startsAt)-new Date(b.f.startsAt));
+
+  const section=document.createElement("details");
+  section.className="league-group";
+  section.open=true;
+
+  const summary=document.createElement("summary");
+  summary.innerHTML=`<strong>🏆 ${safe(league)}</strong>
+  <span class="muted">${groups[league].length} pertandingan　⌄</span>`;
+  section.appendChild(summary);
+
+  groups[league].forEach(({f,i})=>{
+   const el=document.createElement("div");
+   el.className="match";
+   el.innerHTML=`
+    <div class="teams">
+     <div class="team">
+      <div class="crest">${safe((f.home||"?").slice(0,2).toUpperCase())}</div>
+      ${safe(f.home)}
+     </div>
+     <div class="vs">VS</div>
+     <div class="team">
+      <div class="crest">${safe((f.away||"?").slice(0,2).toUpperCase())}</div>
+      ${safe(f.away)}
+     </div>
+    </div>
+    <div class="time">${safe(date(f.startsAt))}</div>
+    <div class="row" style="margin-top:12px">
+     <button class="secondary" data-detail="${i}">Detail</button>
+     <button data-select="${i}">${chosen.has(i)?"Hapus pilihan":"Pilih laga"}</button>
+    </div>`;
+   section.appendChild(el);
+  });
+
+  box.appendChild(section);
+ });
+
+ if(!Object.keys(groups).length){
+  box.innerHTML='<div class="empty">Tidak ada pertandingan ditemukan.</div>';
+ }
+
+ $("selectedCount").textContent=chosen.size+" laga";
 }
+
 function detail(i){
  current=fixtures[i];
  const f=current;
+
  $("detailContent").innerHTML=`
   <h2>${safe(f.home)} vs ${safe(f.away)}</h2>
   <div class="muted">${safe(f.league?.name)} · ${safe(date(f.startsAt))}</div>
@@ -195,111 +250,164 @@ function detail(i){
    <h3>Informasi pertandingan</h3>
    <div class="stat"><span>Tuan rumah</span><strong>${safe(f.home)}</strong></div>
    <div class="stat"><span>Tandang</span><strong>${safe(f.away)}</strong></div>
-   <div class="stat"><span>Waktu</span><strong>${safe(date(f.startsAt))}</strong></div>
+   <div class="stat"><span>Kick-off</span><strong>${safe(date(f.startsAt))}</strong></div>
   </div>
   <div class="card">
-   <h3>Statistik analisis</h3>
-   <p class="muted">Data performa, gol, kartu, dan corner belum tersedia pada sumber yang saat ini terhubung. Tidak ada prediksi statistik yang dibuat-buat.</p>
+   <h3>Statistik pertandingan</h3>
+   <p class="muted">Statistik performa, gol, kartu, dan corner belum tersedia dari sumber yang terhubung saat ini. Kami tidak akan mengarang angka.</p>
   </div>
-  <div class="card"><h3>Pasar odds tersedia</h3><div id="marketList"></div></div>
-  <button class="wide" onclick="toggleCurrent()">${chosen.has(fixtures.indexOf(f))?"Hapus dari pilihan":"Pilih pertandingan ini"}</button>`;
+  <div class="card">
+   <h3>Pasar odds tersedia</h3>
+   <div id="marketList"></div>
+  </div>
+  <button class="wide" onclick="toggleCurrent()">
+   ${chosen.has(i)?"Hapus dari pilihan":"Pilih pertandingan ini"}
+  </button>`;
+
  const markets=$("marketList");
- const all=f.markets||[];
- let rows=0;
- all.forEach(m=>{
+ let count=0;
+
+ (f.markets||[]).forEach(m=>{
   (m.selections||[]).forEach(s=>{
-   if(rows>=25||s.blocked||!Number.isFinite(Number(s.price)))return;
+   if(count>=30||s.blocked||!Number.isFinite(Number(s.price)))return;
    const el=document.createElement("div");
    el.className="stat";
-   el.innerHTML=`<span>${safe(m.name)} · ${safe(s.name)} ${s.line!=null?safe(s.line):""}</span><strong class="green">@ ${Number(s.price).toFixed(2)}</strong>`;
-   markets.appendChild(el);rows++;
+   el.innerHTML=`<span>${safe(m.name)} · ${safe(s.name)} ${s.line!=null?safe(s.line):""}</span>
+   <strong class="green">@ ${Number(s.price).toFixed(2)}</strong>`;
+   markets.appendChild(el);
+   count++;
   });
  });
- if(!rows)markets.innerHTML='<p class="muted">Tidak ada odds tersedia.</p>';
+
+ if(!count)markets.innerHTML='<p class="muted">Tidak ada odds tersedia.</p>';
  showPage("detail");
 }
+
 function toggleCurrent(){
  const i=fixtures.indexOf(current);
- if(chosen.has(i))chosen.delete(i);else chosen.add(i);
- $("selectedCount").textContent=chosen.size+" laga";
+ if(chosen.has(i))chosen.delete(i);
+ else chosen.add(i);
  renderMatches();
  detail(i);
 }
+
 function chooseMarket(f){
  const candidates=[];
+
  (f.markets||[]).forEach(m=>{
   if(Number(m.period??0)!==0)return;
   const name=(m.name||"").toLowerCase();
   if(!["double chance","1x2","total"].includes(name))return;
+
   (m.selections||[]).forEach(s=>{
    const price=Number(s.price);
    if(s.blocked||!Number.isFinite(price)||price<1.10||price>1.65)return;
    if(name==="1x2"&&!["1","2"].includes(s.name))return;
    if(name==="total"&&s.line==null)return;
-   candidates.push({market:m.name,selection:s.name+(s.line!=null?" "+s.line:""),price});
+
+   candidates.push({
+    market:m.name,
+    selection:s.name+(s.line!=null?" "+s.line:""),
+    price
+   });
   });
  });
+
  candidates.sort((a,b)=>a.price-b.price);
  return candidates[0]||null;
 }
+
 function build(){
- if(!chosen.size){$("builderStatus").textContent="Pilih pertandingan terlebih dahulu.";return;}
+ if(!chosen.size){
+  $("builderStatus").textContent="Pilih pertandingan terlebih dahulu.";
+  showPage("builder");
+  return;
+ }
+
  picks=[];
  const skipped=[];
+
  [...chosen].forEach(i=>{
-  const f=fixtures[i],c=chooseMarket(f);
+  const f=fixtures[i];
+  const c=chooseMarket(f);
   if(c)picks.push({fixture:f.home+" vs "+f.away,...c});
   else skipped.push(f.home+" vs "+f.away);
  });
+
  renderPicks();
- $("builderStatus").textContent=picks.length+" pilihan odds tersedia. Ini penyaringan odds, belum rekomendasi berbasis statistik.";
+ $("builderStatus").textContent=
+ picks.length+" pilihan lolos filter odds. Ini belum rekomendasi analisis statistik.";
  if(skipped.length)$("builderStatus").textContent+=" Tidak lolos filter: "+skipped.join(", ");
+
  showPage("builder");
 }
+
 function renderPicks(){
- const box=$("picks");box.innerHTML="";
+ const box=$("picks");
+ box.innerHTML="";
+
  if(!picks.length)box.innerHTML='<div class="empty">Belum ada pilihan yang lolos filter.</div>';
+
  picks.forEach(p=>{
-  const el=document.createElement("div");el.className="pick";
-  el.innerHTML=`<strong>${safe(p.fixture)}</strong><br>${safe(p.market)} · ${safe(p.selection)} <strong class="green">@ ${p.price.toFixed(2)}</strong>`;
+  const el=document.createElement("div");
+  el.className="pick";
+  el.innerHTML=`<strong>${safe(p.fixture)}</strong><br>
+  ${safe(p.market)} · ${safe(p.selection)}
+  <strong class="green">@ ${p.price.toFixed(2)}</strong>`;
   box.appendChild(el);
  });
- const odds=picks.reduce((a,p)=>a*p.price,1);
- $("totalOdds").textContent=odds.toFixed(2);
+
+ $("totalOdds").textContent=picks.reduce((a,p)=>a*p.price,1).toFixed(2);
  calculate();
 }
+
 function calculate(){
  const stake=Number($("stake").value)||0;
  const odds=picks.reduce((a,p)=>a*p.price,1);
  const payout=picks.length&&stake>0?odds*stake:0;
+
  $("payout").textContent="Rp"+Math.round(payout).toLocaleString("id-ID");
  $("profit").textContent="Rp"+Math.round(Math.max(0,payout-stake)).toLocaleString("id-ID");
 }
+
 function clearBuilder(){
- chosen.clear();picks=[];
- $("selectedCount").textContent="0 laga";
+ chosen.clear();
+ picks=[];
  $("builderStatus").textContent="Pilihan dihapus.";
- renderMatches();renderPicks();
+ $("selectedCount").textContent="0 laga";
+ renderMatches();
+ renderPicks();
 }
+
 $("matches").addEventListener("click",e=>{
  const d=e.target.closest("[data-detail]");
  const s=e.target.closest("[data-select]");
+
  if(d)detail(Number(d.dataset.detail));
+
  if(s){
   const i=Number(s.dataset.select);
-  if(chosen.has(i))chosen.delete(i);else chosen.add(i);
-  $("selectedCount").textContent=chosen.size+" laga";
+  if(chosen.has(i))chosen.delete(i);
+  else chosen.add(i);
   renderMatches();
  }
 });
+
 $("search").addEventListener("input",renderMatches);
 $("stake").addEventListener("input",calculate);
-document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>showPage(n.dataset.page)));
-document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{
- filter=b.dataset.filter;
- document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));
- renderMatches();
-}));
+
+document.querySelectorAll(".nav").forEach(n=>{
+ n.addEventListener("click",()=>showPage(n.dataset.page));
+});
+
+document.querySelectorAll("[data-filter]").forEach(b=>{
+ b.addEventListener("click",()=>{
+  filter=b.dataset.filter;
+  document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));
+  renderMatches();
+ });
+});
+
 load();
 </script>
 </body>
