@@ -13,11 +13,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Ambil data 1xBet
-  env:
-    FIXTUREODDS_API_KEY: ${{ secrets.FIXTUREODDS_API_KEY }}
-  run: |
+        env:
+          FIXTUREODDS_API_KEY: ${{ secrets.FIXTUREODDS_API_KEY }}
+        run: |
           mkdir -p data
           node <<'NODE'
           const fs = require("fs");
