@@ -15,7 +15,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Ambil data 1xBet
-        run: |
+  env:
+    FIXTUREODDS_API_KEY: ${{ secrets.FIXTUREODDS_API_KEY }}
+  run: |
           mkdir -p data
           node <<'NODE'
           const fs = require("fs");
